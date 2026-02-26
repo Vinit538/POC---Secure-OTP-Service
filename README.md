@@ -23,18 +23,18 @@ An enterprise-grade Spring Boot microservice for generating, sending, and verify
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                    Client Application                    │
+│                    Client Application                   │
 └───────────────────────┬─────────────────────────────────┘
                         │ HTTP REST API
 ┌───────────────────────▼─────────────────────────────────┐
-│              OtpVerificationController                   │
-│                  (Controller Layer)                      │
+│              OtpVerificationController                  │
+│                  (Controller Layer)                     │
 └───────────────────────┬─────────────────────────────────┘
                         │
-┌───────────────────────▼─────────────────────────────────┐
-│             OtpVerificationService                       │
-│                  (Service Layer)                         │
-│  • Generate OTP  • Send Email  • Verify OTP             │
+┌───────────────────────▼────────────────────────────────┐
+│             OtpVerificationService                     │
+│                  (Service Layer)                       │
+│  • Generate OTP  • Send Email  • Verify OTP            │
 └─────┬──────────────────────────────────────┬───────────┘
       │                                      │
 ┌─────▼──────────────┐          ┌───────────▼────────────┐
@@ -43,13 +43,13 @@ An enterprise-grade Spring Boot microservice for generating, sending, and verify
 └────────────────────┘          └────────────────────────┘
       │
 ┌─────▼──────────────────────────────────────────────────┐
-│          OtpVerificationRepository                      │
-│               (Repository Layer)                        │
-└───────────────────────┬─────────────────────────────────┘
+│          OtpVerificationRepository                     │
+│               (Repository Layer)                       │
+└───────────────────────┬────────────────────────────────┘
                         │
 ┌───────────────────────▼─────────────────────────────────┐
-│                   MySQL Database                         │
-│              (otp_verification table)                    │
+│                   MySQL Database                        │
+│              (otp_verification table)                   │
 └─────────────────────────────────────────────────────────┘
 ```
 
