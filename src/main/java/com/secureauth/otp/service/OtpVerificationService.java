@@ -27,12 +27,13 @@ public class OtpVerificationService {
     public void generateAndSendOtp(String email) {
         log.info("Generating OTP for email: {}", email);
         
-        String otpCode = SecureOtpGenerator.generateOtp();
-        
         otpRepository.findByEmail(email).ifPresent(existingOtp -> {
             log.info("Deleting existing OTP for email: {}", email);
             otpRepository.delete(existingOtp);
+            otpRepository.flush();
         });
+        
+        String otpCode = SecureOtpGenerator.generateOtp();
         
         OtpVerification otpVerification = new OtpVerification();
         otpVerification.setEmail(email);
